@@ -43,6 +43,17 @@ RSpec.describe TTY::Tree::HashWalker do
     ])
   end
 
+  it "uses the complete hash labels without null bytes in node paths" do
+    walker = TTY::Tree::HashWalker.new
+    walker.traverse("users\0/team" => [".draft\0/doc"])
+
+    root, leaf = walker.nodes
+    expect(root.name).to eq(Pathname.new('users/team'))
+    expect(leaf.parent).to eq(root.full_path)
+    expect(leaf.full_path).to eq(Pathname.new('users/team/.draft/doc'))
+    expect(leaf.hidden?).to eq(true)
+  end
+
   it "walks path tree and collects nodes up to max level" do
     data = {
       dir1: [

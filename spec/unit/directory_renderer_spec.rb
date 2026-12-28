@@ -47,6 +47,12 @@ RSpec.describe TTY::Tree::DirectoryRenderer do
     ].join)
   end
 
+  it "preserves slashes in hash values" do
+    tree = TTY::Tree.new('users' => ['01/01/2022'])
+
+    expect(tree.render).to eq("users\n└── 01/01/2022\n")
+  end
+
   it "correctly renders orphaned directory as path" do
     tree = within_dir(fixtures_path) do
       TTY::Tree.new('orphan_dir')

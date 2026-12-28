@@ -78,6 +78,8 @@ data = {
 tree = TTY::Tree.new(data)
 ```
 
+Slashes in hash keys and values are part of the label. For example, `01/01/2022` is displayed in full.
+
 You can also construct tree with a DSL:
 
 ```ruby
