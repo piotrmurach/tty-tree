@@ -1,5 +1,10 @@
 # Change log
 
+## Unreleased
+
+### Fixed
+* Preserve full labels containing slashes in hash trees ([#5](https://github.com/piotrmurach/tty-tree/issues/5))
+
 ## [v0.4.0] - 2020-01-16
 
 ### Changed

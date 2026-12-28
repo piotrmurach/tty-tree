@@ -46,6 +46,19 @@ RSpec.describe TTY::Tree::NumberRenderer do
     ].join)
   end
 
+  it "preserves slashes in hash keys and values at each level" do
+    tree = TTY::Tree.new('org/team' => [
+      { 'docs/2022' => ['draft/one', 'draft/two'] }
+    ])
+
+    expect(tree.render(as: :number)).to eq([
+      "org/team\n",
+      "1.1 docs/2022\n",
+      "    2.2 draft/one\n",
+      "    2.3 draft/two\n",
+    ].join)
+  end
+
   it "renders directory as numbers without indentation" do
     tree = within_dir(fixtures_path) do
       TTY::Tree.new('dir1')

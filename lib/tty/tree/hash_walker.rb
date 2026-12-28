@@ -36,7 +36,8 @@ module TTY
           return if @level != -1 && level + 1 > @level
 
           data.each do |dir, item|
-            dir_node = node.new(dir.to_s, parent_path, prefix, level)
+            dir_node = node.new(dir.to_s, parent_path, prefix, level,
+                                basename: false)
             @nodes << dir_node
             @dirs_count += 1 unless dir_node.root?
 
@@ -47,8 +48,7 @@ module TTY
               postfix = ''
             end
 
-            walk(item, parent_path + dir.to_s,
-                 prefix + postfix, level + 1, false)
+            walk(item, dir_node.full_path, prefix + postfix, level + 1, false)
           end
         when Array
           return if @file_limit != -1 && data.size > @file_limit
@@ -61,7 +61,8 @@ module TTY
             walk(item, parent_path, prefix, level, last)
           end
         else
-          @nodes << node.new(data.to_s, parent_path, prefix, level)
+          @nodes << node.new(data.to_s, parent_path, prefix, level,
+                             basename: false)
           @files_count += 1
         end
       end

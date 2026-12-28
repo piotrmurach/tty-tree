@@ -11,7 +11,7 @@ module TTY
     class Node
       extend Forwardable
 
-      # The base name for the directory or file
+      # The base name for a path or the full label for hash data
       attr_reader :name
 
       # The parent directory path
@@ -32,14 +32,14 @@ module TTY
       def_delegators :@path, :directory?, :executable?, :file?,
                      :symlink?, :socket?, :pipe?
 
-      def initialize(path, parent, prefix, level)
+      def initialize(path, parent, prefix, level, basename: true)
         if path.is_a? String
           # strip null bytes from the string to avoid throwing errors
           path = path.delete("\0")
         end
 
-        @path = Pathname.new(path)
-        @name   = @path.basename
+        @path   = Pathname.new(path)
+        @name   = basename ? @path.basename : @path
         @parent = Pathname.new(parent)
         @prefix = prefix
         @level  = level
